@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AbsolutIA Platform — preview v2</title>
+<meta name="description" content="Plataforma agéntica de AbsolutIA: agentes que atienden, reservan y gestionan procesos reales de tu comercio local en Ibiza.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #131313;
+    --bg3: #1a1a1a;
+    --gold: #c9a84c;
+    --gold-light: #e4c06b;
+    --white: #ffffff;
+    --gray: #8a8a8a;
+    --gray-light: #cccccc;
+    --border: rgba(255,255,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  .preview-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: var(--gold); color: #000;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+    text-align: center; padding: 0.35rem 1rem; text-transform: uppercase;
+  }
+
+  nav {
+    position: fixed; top: 28px; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; padding: 0 5%;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--gray-light); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600;
+    border-radius: 8px; padding: 0.8rem 1.6rem; font-size: 0.95rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .btn-primary { background: var(--gold); color: #000; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--white); font-weight: 500; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
+  .nav-cta { padding: 0.55rem 1.1rem; font-size: 0.875rem; }
+
+  section { padding: 110px 5%; }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  .tag {
+    display: inline-block; color: var(--gold); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .title {
+    font-size: clamp(1.7rem, 3.6vw, 2.7rem); font-weight: 700;
+    letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 1rem; max-width: 760px;
+  }
+  .sub { color: var(--gray-light); font-size: 1.05rem; max-width: 620px; line-height: 1.7; margin-bottom: 3.5rem; }
+
+  /* HERO */
+  .hero {
+    min-height: min(100vh, 900px); display: flex; align-items: center;
+    padding-top: 150px;
+    background:
+      radial-gradient(ellipse at 80% 0%, rgba(201,168,76,0.14), transparent 55%),
+      var(--bg);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.6vw, 4.2rem); font-weight: 700;
+    letter-spacing: -0.035em; line-height: 1.06; max-width: 900px; margin-bottom: 1.6rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p.lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--gray-light); max-width: 640px; margin-bottom: 2.4rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-proof {
+    margin-top: 3.5rem; display: flex; gap: 2.5rem; flex-wrap: wrap;
+    color: var(--gray); font-size: 0.9rem; border-top: 1px solid var(--border); padding-top: 1.5rem;
+  }
+  .hero-proof strong { display: block; color: var(--white); font-size: 1.05rem; font-weight: 600; }
+
+  /* FLOW */
+  .flow { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .flow-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .flow-step { padding: 1.8rem 1.4rem; border-right: 1px solid var(--border); background: var(--bg); }
+  .flow-step:last-child { border-right: none; }
+  .flow-step .n { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; }
+  .flow-step h3 { font-size: 1.02rem; margin: 0.6rem 0 0.5rem; }
+  .flow-step p { color: var(--gray); font-size: 0.9rem; line-height: 1.55; }
+
+  /* MODULES */
+  .modules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .module {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 2rem 1.7rem;
+    display: flex; flex-direction: column; transition: border-color 0.2s;
+  }
+  .module:hover { border-color: rgba(201,168,76,0.45); }
+  .module .idx { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; }
+  .module h3 { font-size: 1.2rem; margin: 0.7rem 0 0.7rem; letter-spacing: -0.01em; }
+  .module .what { color: var(--gray-light); font-size: 0.95rem; line-height: 1.6; }
+  .module .pain {
+    margin-top: auto; padding-top: 1.2rem; font-size: 0.875rem; color: var(--gray);
+    border-top: 1px solid var(--border);
+  }
+  .module .pain b { color: var(--gold-light); font-weight: 600; }
+  .module:first-child .pain { margin-top: auto; }
+
+  /* DIFFERENTIATION */
+  .diff { background: var(--bg2); border-top: 1px solid var(--border); }
+  .local-card {
+    background: var(--bg3); border: 1px solid rgba(201,168,76,0.35); border-radius: 14px;
+    padding: 2rem 2.2rem; margin-bottom: 2.5rem; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start;
+  }
+  .local-card h3 { font-size: 1.3rem; letter-spacing: -0.01em; }
+  .local-card p { color: var(--gray-light); font-size: 0.98rem; }
+  .local-card ul { list-style: none; color: var(--gray-light); font-size: 0.95rem; }
+  .local-card li { padding: 0.45rem 0 0.45rem 1.5rem; position: relative; border-bottom: 1px solid var(--border); }
+  .local-card li:last-child { border-bottom: none; }
+  .local-card li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.92rem; }
+  th, td { padding: 1rem 1.1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  thead th { background: var(--bg); color: var(--gray); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; }
+  tbody th { color: var(--gray-light); font-weight: 500; width: 20%; background: var(--bg2); }
+  td { color: var(--gray-light); }
+  td.us { color: var(--white); background: rgba(201,168,76,0.07); font-weight: 500; }
+  thead th.us { color: var(--gold); background: rgba(201,168,76,0.12); }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+
+  /* HOW */
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .how-card { border-top: 2px solid var(--gold); padding-top: 1.4rem; }
+  .how-card .n { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; }
+  .how-card h3 { font-size: 1.1rem; margin: 0.6rem 0; }
+  .how-card p { color: var(--gray-light); font-size: 0.95rem; }
+
+  /* CTA */
+  .cta { text-align: center; background: var(--bg2); border-top: 1px solid var(--border); }
+  .cta .title { margin-left: auto; margin-right: auto; }
+  .cta .sub { margin-left: auto; margin-right: auto; margin-bottom: 2.2rem; }
+
+  footer {
+    padding: 2.2rem 5%; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border); color: var(--gray); font-size: 0.85rem;
+  }
+  footer .logo { font-size: 1.1rem; }
+
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .flow-steps { grid-template-columns: 1fr; }
+    .flow-step { border-right: none; border-bottom: 1px solid var(--border); }
+    .flow-step:last-child { border-bottom: none; }
+    .modules-grid, .how-grid { grid-template-columns: 1fr; }
+    .local-card { grid-template-columns: 1fr; gap: 1.2rem; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 80px 5%; }
+    .hero-proof { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" role="note">Preview v2 · no es producción · pendiente de aprobación</div>
+
+<nav aria-label="Principal">
+  <a href="#top" class="logo" id="top">Absolut<span>IA</span></a>
+  <ul class="nav-links">
+    <li><a href="#modulos">Módulos</a></li>
+    <li><a href="#diferencial">Diferencial</a></li>
+    <li><a href="#como">Cómo trabajamos</a></li>
+  </ul>
+  <a href="mailto:info@absolutia.ai?subject=Consulta%20AbsolutIA%20Platform" class="btn btn-primary nav-cta">Hablar con un experto</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Plataforma agéntica · Ibiza</span>
+    <h1>La IA que <em>ejecuta procesos reales</em> en tu comercio.</h1>
+    <p class="lead">Atiende, reserva, confirma y hace seguimiento por WhatsApp, web y mail, sobre los datos de tu negocio. Lo que no puede resolver llega a tu equipo con todo el historial.</p>
+    <div class="hero-actions">
+      <a href="mailto:info@absolutia.ai?subject=Diagn%C3%B3stico%20AbsolutIA" class="btn btn-primary">Pedir diagnóstico</a>
+      <a href="#modulos" class="btn btn-ghost">Ver módulos</a>
+    </div>
+    <div class="hero-proof">
+      <div><strong>WhatsApp · web · mail</strong>un solo lugar para cada conversación</div>
+      <div><strong>Tus sistemas</strong>agenda, CRM y tienda, sin migrar</div>
+      <div><strong>Equipo en Ibiza</strong>implantación presencial en la isla</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow" aria-labelledby="flujo-titulo">
+  <div class="wrap">
+    <span class="tag">Del mensaje a la gestión cerrada</span>
+    <h2 class="title" id="flujo-titulo">No sólo responde. Consulta, ejecuta y registra.</h2>
+    <p class="sub">Cada gestión sigue el mismo recorrido, con reglas que defines tú y trazabilidad en cada paso.</p>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="n">01</span>
+        <h3>Entra el mensaje</h3>
+        <p>Por WhatsApp, web o mail, a cualquier hora, en el canal que use el cliente.</p>
+      </div>
+      <div class="flow-step">
+        <span class="n">02</span>
+        <h3>Consulta tus datos</h3>
+        <p>Disponibilidad, precios y stock reales. Nada de respuestas de plantilla.</p>
+      </div>
+      <div class="flow-step">
+        <span class="n">03</span>
+        <h3>Ejecuta dentro de reglas</h3>
+        <p>Reserva, confirma o abre un caso. Sólo las acciones que el proceso permite.</p>
+      </div>
+      <div class="flow-step">
+        <span class="n">04</span>
+        <h3>Registra en tu sistema</h3>
+        <p>Cada acción queda en la herramienta donde tu equipo ya trabaja.</p>
+      </div>
+      <div class="flow-step">
+        <span class="n">05</span>
+        <h3>Deriva la excepción</h3>
+        <p>A una persona, con el historial completo y el motivo claro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modulos" aria-labelledby="modulos-titulo">
+  <div class="wrap">
+    <span class="tag">Módulos</span>
+    <h2 class="title" id="modulos-titulo">Seis módulos para operar el comercio con IA</h2>
+    <p class="sub">Cada módulo responde a un dolor concreto de un negocio local. Se activan según lo que necesite tu operación.</p>
+    <div class="modules-grid">
+
+      <article class="module">
+        <span class="idx">01 · BANDEJA ÚNICA</span>
+        <h3>Bandeja única omnicanal</h3>
+        <p class="what">Todas las conversaciones de WhatsApp, web y mail en una sola bandeja. La IA responde lo que puede; lo que pasa a una persona llega con el canal y el historial completo.</p>
+        <p class="pain"><b>Dolor:</b> mensajes perdidos entre teléfonos y correos, y clientes que repiten todo.</p>
+      </article>
+
+      <article class="module">
+        <span class="idx">02 · RESERVAS Y TURNOS</span>
+        <h3>Reservas y turnos</h3>
+        <p class="what">Consulta de disponibilidad en tiempo real, reserva, confirmación, reprogramación y recordatorios automáticos, sobre la agenda que ya usa el negocio.</p>
+        <p class="pain"><b>Dolor:</b> ausencias sin aviso y llamadas sólo para mover una cita.</p>
+      </article>
+
+      <article class="module">
+        <span class="idx">03 · CASOS</span>
+        <h3>Casos y gestiones</h3>
+        <p class="what">Cada pedido, reclamo o incidencia con estado, responsable y plazo. Las excepciones se derivan a una persona con todo el contexto ya armado.</p>
+        <p class="pain"><b>Dolor:</b> gestiones que se olvidan entre turnos y no tienen trazabilidad.</p>
+      </article>
+
+      <article class="module">
+        <span class="idx">04 · CAMPAÑAS</span>
+        <h3>Campañas segmentadas</h3>
+        <p class="what">Avisos por WhatsApp o mail a clientes existentes: reactivación, lista de espera, temporada y promociones. Cada respuesta vuelve a la bandeja, no a un buzón muerto.</p>
+        <p class="pain"><b>Dolor:</b> clientes que dejan de venir y promociones que no llegan a quien corresponde.</p>
+      </article>
+
+      <article class="module">
+        <span class="idx">05 · CEREBRO</span>
+        <h3>Cerebro del comercio</h3>
+        <p class="what">Base de conocimiento propia: carta, precios, horarios, políticas y preguntas frecuentes. El agente responde con datos del negocio, no con texto genérico.</p>
+        <p class="pain"><b>Dolor:</b> respuestas inconsistentes y un dueño que contesta lo mismo cien veces.</p>
+      </article>
+
+      <article class="module">
+        <span class="idx">06 · INTEGRACIONES</span>
+        <h3>Integraciones con lo que ya tienes</h3>
+        <p class="what">Conexión con la agenda, el CRM, el TPV o la tienda online que el negocio ya utiliza. Sin migrar de sistema y sin duplicar datos.</p>
+        <p class="pain"><b>Dolor:</b> miedo a cambiar de herramientas y a tener la información en dos lugares.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATION -->
+<section class="diff" id="diferencial" aria-labelledby="dif-titulo">
+  <div class="wrap">
+    <span class="tag">En qué nos diferenciamos</span>
+    <h2 class="title" id="dif-titulo">Local primero. Ejecución, no sólo respuesta.</h2>
+    <p class="sub">Frente a una agencia, un chatbot genérico o un equipo propio, la diferencia es quién opera, sobre qué datos y desde dónde.</p>
+
+    <div class="local-card">
+      <div>
+        <h3>Hecho en Ibiza, para el comercio de la isla</h3>
+      </div>
+      <ul>
+        <li>Implantación presencial: reunión en tu local, no sólo por videollamada.</li>
+        <li>Diseño según la temporada: alta, baja y los picos de evento.</li>
+        <li>Trabajamos sobre tu operación actual, sin pedirte que cambies de herramientas.</li>
+        <li>Tras el lanzamiento seguimos operando y midiendo, con un único interlocutor.</li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Agencia de marketing</th>
+            <th scope="col">Chatbot SaaS</th>
+            <th scope="col">Equipo in-house</th>
+            <th scope="col" class="us">AbsolutIA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Qué ejecuta</th>
+            <td>Campañas y contenido</td>
+            <td>Respuestas predefinidas</td>
+            <td>Lo que se decida internamente</td>
+            <td class="us">Procesos completos: consulta, reserva, confirma, registra</td>
+          </tr>
+          <tr>
+            <th scope="row">Acceso a tus datos</th>
+            <td>Limitado al brief</td>
+            <td>Sólo lo que trae el conector</td>
+            <td>Total</td>
+            <td class="us">Datos reales del negocio, en tiempo real</td>
+          </tr>
+          <tr>
+            <th scope="row">Quién opera después</th>
+            <td>La agencia, por proyecto</td>
+            <td>Tú, desde un panel propio</td>
+            <td>Tu equipo, con costes fijos</td>
+            <td class="us">Equipo AbsolutIA en Ibiza, junto a tu equipo</td>
+          </tr>
+          <tr>
+            <th scope="row">Tiempo hasta producción</th>
+            <td>Según la campaña</td>
+            <td>Según la plataforma y su configuración</td>
+            <td>Meses de contratación y formación</td>
+            <td class="us">Semanas, integrado en lo que ya existe</td>
+          </tr>
+          <tr>
+            <th scope="row">Cuando hace falta criterio humano</th>
+            <td>Lo gestiona la agencia</td>
+            <td>Ruta de escalado limitada</td>
+            <td>Lo gestiona el equipo</td>
+            <td class="us">Derivación a una persona, con historial completo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="como" aria-labelledby="como-titulo">
+  <div class="wrap">
+    <span class="tag">Cómo trabajamos</span>
+    <h2 class="title" id="como-titulo">Del diagnóstico a la operación en semanas</h2>
+    <p class="sub">Un equipo de ingeniería y especialistas funcionales trabaja integrado a tu negocio, sobre los sistemas que ya tienes.</p>
+    <div class="how-grid">
+      <div class="how-card">
+        <span class="n">PASO 1</span>
+        <h3>Diagnóstico</h3>
+        <p>Mapeamos las gestiones que más tiempo y más clientes consumen, y elegimos por dónde empezar.</p>
+      </div>
+      <div class="how-card">
+        <span class="n">PASO 2</span>
+        <h3>Integración</h3>
+        <p>Conectamos canales, agenda y sistemas existentes. El agente opera con reglas y límites acordados por escrito.</p>
+      </div>
+      <div class="how-card">
+        <span class="n">PASO 3</span>
+        <h3>Operación y medición</h3>
+        <p>Seguimiento continuo, tableros de gestiones resueltas y mejoras mensuales según los datos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" aria-labelledby="cta-titulo">
+  <div class="wrap">
+    <h2 class="title" id="cta-titulo">Hablemos de tu operación.</h2>
+    <p class="sub">Te decimos en una conversación qué procesos conviene automatizar primero y qué esperar de cada uno.</p>
+    <a href="mailto:info@absolutia.ai?subject=Diagn%C3%B3stico%20AbsolutIA" class="btn btn-primary">Hablar con un experto</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="#top" class="logo">Absolut<span>IA</span></a>
+  <div>© 2026 AbsolutIA · A Chains of Brains production · IBZ, Spain</div>
+</footer>
+
+</body>
+</html>
